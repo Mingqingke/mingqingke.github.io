@@ -12,7 +12,7 @@ import { About } from "./pages/About";
 import { NotFound } from "./pages/NotFound";
 import { IconMark } from "./components/Icons";
 import { site } from "./data/site";
-import { seoFor } from "./lib/seo";
+import { canonicalUrl, seoFor } from "./lib/seo";
 
 function useSeo(pathname: string) {
   useEffect(() => {
@@ -31,7 +31,7 @@ function useSeo(pathname: string) {
       m.setAttribute("name", "description");
       return m;
     });
-    set('link[rel="canonical"]', "href", `https://mingqingke.github.io${seo.path === "/" ? "/" : seo.path}`, () => {
+    set('link[rel="canonical"]', "href", canonicalUrl(seo.path), () => {
       const l = document.createElement("link");
       l.setAttribute("rel", "canonical");
       return l;

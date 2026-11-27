@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 
-const { render, allRoutes, seoFor, SITE_URL } = await import(
+const { render, allRoutes, seoFor, SITE_URL, canonicalUrl } = await import(
   path.join(root, "dist-ssr", "entry-server.js")
 );
 
@@ -18,7 +18,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 function page(route, { noindex = false } = {}) {
   const seo = seoFor(route);
-  const url = `${SITE_URL}${seo.path === "/" ? "/" : seo.path}`;
+  const url = canonicalUrl(seo.path);
   const structured = {
     "@context": "https://schema.org",
     "@graph": [
@@ -75,15 +75,16 @@ for (const route of allRoutes) {
   count++;
 }
 
-// GitHub Pages 对未知路径返回 404.html，交给前端路由渲染 404 视图
-fs.writeFileSync(path.join(dist, "404.html"), page("/", { noindex: true }));
+// GitHub Pages 对未知路径返回 404.html。这里预渲染的正是 NotFound 视图，
+// 于是任意未知路径的水合结果与静态标记一致，不会触发 hydration 报错。
+fs.writeFileSync(path.join(dist, "404.html"), page("/404", { noindex: true }));
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allRoutes
   .map((r) => {
     const seo = seoFor(r);
-    const loc = `${SITE_URL}${seo.path === "/" ? "/" : seo.path}`;
+    const loc = canonicalUrl(seo.path);
     const priority = r === "/" ? "1.0" : r === "/products" ? "0.9" : seo.path.startsWith("/products/") ? "0.8" : "0.6";
     return `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
   })

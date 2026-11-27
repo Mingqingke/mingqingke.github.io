@@ -13,4 +13,4 @@ export function render(url: string) {
   );
 }
 
-export { allRoutes, seoFor, SITE_URL } from "./lib/seo";
+export { allRoutes, seoFor, SITE_URL, canonicalUrl } from "./lib/seo";

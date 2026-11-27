@@ -3,6 +3,11 @@ import { site } from "../data/site";
 
 export const SITE_URL = "https://mingqingke.github.io";
 
+/** 静态目录页的真实地址带尾斜杠，canonical 与 sitemap 都按这个写 */
+export function canonicalUrl(path: string) {
+  return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path.replace(/\/+$/, "")}/`;
+}
+
 export interface Seo {
   title: string;
   description: string;

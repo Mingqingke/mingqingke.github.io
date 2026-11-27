@@ -1,11 +1,11 @@
 {
-  "name": "青器 QINGQI — 独立数字产品工作室",
-  "short_name": "青器",
+  "name": "行间 INTERLINE — 独立产品工作室",
+  "short_name": "行间",
   "description": "Android 系统工具、对话与 AI、系统层交互与网页实验。",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07080a",
-  "theme_color": "#07080a",
+  "background_color": "#f4f1eb",
+  "theme_color": "#f4f1eb",
   "lang": "zh-CN",
   "icons": [
     { "src": "/media/icon-192.png", "sizes": "192x192", "type": "image/png" },

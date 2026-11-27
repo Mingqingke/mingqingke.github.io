@@ -1,284 +1,377 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { site, foundations, philosophy, aboutParagraphs } from "../data/site";
-import { featured, counts, updates, projects } from "../data/projects";
-import { ProjectCard } from "../components/ProjectCard";
-import { Reveal, Lines, EASE } from "../components/Reveal";
-import { Mark } from "../components/Mark";
-import { IconArrow, IconArrowUpRight, IconGithub } from "../components/Icons";
+import { motion, useReducedMotion } from "motion/react";
+import { site, philosophy } from "../data/site";
+import { projects, counts, updates, categories, statusLabel } from "../data/projects";
+import { Reveal, Mask, Lines } from "../components/Reveal";
+import { useTransitionNavigate } from "../lib/navigate";
+import { IconArrow, IconArrowUpRight, IconGithub, IconWeChat, IconQQ, IconDouyin, IconMail } from "../components/Icons";
 
-const heroIcons = ["friendsim", "arc", "serein", "aven", "qclear", "aurio", "sentinel", "echovoice", "scope"];
+const P = (slug: string) => projects.find((p) => p.slug === slug)!;
 
-const slots = [
-  { x: 2, y: 2, s: 0.92, r: -7, d: 0.9 },
-  { x: 34, y: 0, s: 0.8, r: 4, d: 0.5 },
-  { x: 64, y: 4, s: 0.88, r: 6, d: 0.7 },
-  { x: 4, y: 34, s: 0.74, r: 5, d: 0.4 },
-  { x: 30, y: 30, s: 1.02, r: -3, d: 1 },
-  { x: 68, y: 36, s: 0.78, r: -6, d: 0.6 },
-  { x: 12, y: 66, s: 0.86, r: 6, d: 0.8 },
-  { x: 42, y: 64, s: 0.94, r: -4, d: 0.9 },
-  { x: 72, y: 68, s: 0.7, r: 7, d: 0.35 },
-];
+const isLatinName = (name: string) => /^[\x00-\x7F]/.test(name);
 
-function HeroIcon({ slug, slot, progress }: { slug: string; slot: (typeof slots)[number]; progress: any }) {
-  const project = projects.find((p) => p.slug === slug)!;
-  const y = useTransform(progress, [0, 1], [0, -46 * slot.d]);
-  const rot = useTransform(progress, [0, 1], [slot.r, slot.r * 1.6]);
-  const reduce = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const live = mounted && !reduce;
+function WorkHead({ p, n }: { p: ReturnType<typeof P>; n: string }) {
   return (
-    <motion.div
-      className="stack-item"
-      style={{
-        left: `${slot.x}%`,
-        top: `${slot.y}%`,
-        width: `${21 * slot.s}%`,
-        y: live ? y : 0,
-        rotate: rot,
-      }}
-      initial={{ opacity: 0, scale: 0.86, filter: "blur(8px)" }}
-      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.9, delay: 0.14 + slot.d * 0.16, ease: EASE }}
-    >
-      <Mark project={project} className="" />
-    </motion.div>
+    <div className="work-head">
+      <span className="micro">
+        {n} — {p.category === "system" ? "SYSTEM" : p.category === "ai" ? "AI" : p.category === "interaction" ? "INTERACTION" : "WEB"}
+      </span>
+      <span className="work-status" data-s={p.status}>
+        {statusLabel[p.status]}
+      </span>
+    </div>
   );
 }
 
 export function Home() {
-  const stackRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: stackRef,
-    offset: ["start 85%", "end 10%"],
-  });
+  const go = useTransitionNavigate();
+  const reduce = useReducedMotion();
+  const c = site.contacts;
+  const mosaic = ["friendsim", "mingqingke", "event-horizon", "scope", "qiansixi", "vela", "aven"].map(P);
+  const rest = projects
+    .filter((p) => !mosaic.some((m) => m.slug === p.slug))
+    .sort((a, b) => a.order - b.order);
+
+  const open = (slug: string) => (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    go(`/products/${slug}`);
+  };
 
   return (
     <>
+      {/* ---------- 首屏 ---------- */}
       <section className="hero">
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="wrap">
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <motion.p
-                className="hero-kicker"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-              >
-                <i />
-                独立数字产品工作室 · {site.since}
-              </motion.p>
+        <div className="shell">
+          <div className="hero-top">
+            <span className="micro">Independent product studio</span>
+            <span className="micro">Android × Web · est {site.since}</span>
+          </div>
 
-              <h1 className="hero-title">
-                <Lines lines={[site.heroLines[0], site.heroLines[1]]} delay={0.18} />
-              </h1>
-
-              <motion.p
-                className="hero-lede"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-              >
-                {site.intro}
-              </motion.p>
-
-              <motion.div
-                className="hero-actions"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.62, ease: EASE }}
-              >
-                <Link className="btn btn-solid" to="/products">
-                  浏览全部产品
-                  <IconArrow width={15} height={15} />
+          <div className="hero-main">
+            <h1 className="display hero-title">
+              <Lines lines={site.heroLines} delay={0.12} />
+            </h1>
+            <div className="hero-aside">
+              <p>{site.heroNote}</p>
+              <div className="links">
+                <Link className="tlink" to="/products">
+                  看全部作品 <IconArrow width={13} height={13} />
                 </Link>
-                <a className="btn btn-ghost" href={site.github} target="_blank" rel="noreferrer noopener">
-                  <IconGithub width={15} height={15} />
-                  GitHub
-                </a>
-              </motion.div>
-
-              <motion.div
-                className="hero-meta"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 0.78 }}
-              >
-                <span>
-                  <b>{counts.total}</b> 个项目
-                </span>
-                <span>
-                  <b>{counts.released}</b> 已发布
-                </span>
-                <span>
-                  <b>{counts.developing}</b> 开发中
-                </span>
-                <span>Android · Web</span>
-              </motion.div>
-            </div>
-
-            <div className="hero-stack" ref={stackRef} aria-hidden="true">
-              <div className="stack-ring" />
-              <div className="stack-ring ring-2" />
-              {heroIcons.map((slug, i) => (
-                <HeroIcon key={slug} slug={slug} slot={slots[i]} progress={scrollYProgress} />
-              ))}
-            </div>
-          </div>
-
-          <div className="hero-foot">
-            <span>
-              {site.name} · {site.latin} — Independent Digital Product Studio
-            </span>
-            <span className="scroll-cue">
-              向下
-              <span />
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="selected">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <Reveal>
-                <p className="eyebrow">Selected Work</p>
-              </Reveal>
-              <Reveal delay={0.06}>
-                <h2 className="section-title">六件正在用的东西</h2>
-              </Reveal>
-            </div>
-            <Reveal delay={0.1}>
-              <div>
-                <p className="section-sub">
-                  从清理、权限、档案，到对话与相机。每张卡片都指向一个可以读、可以装、可以自己编译的项目。
-                </p>
-                <Link to="/products" className="link-arrow" style={{ marginTop: 14 }}>
-                  全部 {counts.total} 个项目
-                  <IconArrow width={14} height={14} />
+                <Link className="tlink tlink--red" to="/about">
+                  工作室
                 </Link>
               </div>
-            </Reveal>
+            </div>
           </div>
 
-          <div className="bento">
-            {featured.map((p, i) => (
-              <ProjectCard
-                key={p.slug}
-                project={p}
-                size={i === 0 ? "lg" : i < 3 ? "md" : "sm"}
-                delay={i * 0.05}
-              />
-            ))}
+          <div className="hero-visual">
+            <div className="hv-phones">
+              <div className="hv-phones-inner">
+                <motion.figure
+                  className="phone phone--a"
+                  initial={{ opacity: 0, y: 26, rotate: -5 }}
+                  animate={{ opacity: 1, y: 0, rotate: -2.4 }}
+                  transition={{ duration: 1.1, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <img src="/media/shots/friendsim-hello.webp" alt="FriendSim 首次对话界面" width="560" height="896" />
+                </motion.figure>
+                <motion.figure
+                  className="phone phone--b"
+                  initial={{ opacity: 0, y: 34, rotate: 5 }}
+                  animate={{ opacity: 1, y: 0, rotate: 1.8 }}
+                  transition={{ duration: 1.1, delay: 0.54, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <img src="/media/shots/mingqingke-chat.webp" alt="明青柯网页版对话界面" width="720" height="1558" />
+                </motion.figure>
+              </div>
+              <div className="cap">
+                <span>
+                  <b>FriendSim</b> 与 <b>明青柯</b> 的真实对话界面
+                </span>
+                <span>2026</span>
+              </div>
+            </div>
+
+            <div className="hv-wide">
+              <Mask delay={0.3}>
+                <img
+                  className="shot-wide"
+                  src="/media/shots/blackhole.webp"
+                  alt="事件视界 的参考渲染画面"
+                  width="1200"
+                  height="750"
+                />
+              </Mask>
+              <div className="cap">
+                <span>
+                  <b>事件视界</b> 逐像素积分的史瓦西黑洞
+                </span>
+                <span>WebGL</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="stats">
+            <div className="stat">
+              <b>{counts.total}</b>
+              <span>件作品</span>
+            </div>
+            <div className="stat">
+              <b>{counts.released}</b>
+              <span>已发布</span>
+            </div>
+            <div className="stat">
+              <b>{categories.length}</b>
+              <span>个方向</span>
+            </div>
+            <div className="stat">
+              <b>1</b>
+              <span>名作者</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section" id="base">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <Reveal>
-                <p className="eyebrow">Shared Base</p>
-              </Reveal>
-              <Reveal delay={0.06}>
-                <h2 className="section-title">这些产品共用的三件事</h2>
-              </Reveal>
-            </div>
-            <Reveal delay={0.1}>
-              <p className="section-sub">
-                不是品牌手册里的口号，是仓库里真实共用的依赖、权限模型与数据原则。
+      {/* ---------- 作品 ---------- */}
+      <section className="sec" id="works">
+        <div className="shell">
+          <div className="sec-head">
+            <Reveal>
+              <h2 className="h2">作品</h2>
+            </Reveal>
+            <Reveal className="aside" delay={0.08}>
+              <span className="micro">Selected work — {counts.total}</span>
+              <p>
+                系统与工具 AI 与对话 交互与影像 网页与实验
+                <br />
+                每一件都能装 或者能直接打开
               </p>
             </Reveal>
           </div>
 
-          <div className="foundations">
-            {foundations.map((f, i) => (
-              <Reveal className="found" key={f.index} delay={i * 0.06}>
-                <div className="n">{f.index}</div>
-                <h3>{f.title}</h3>
-                <p>{f.body}</p>
-                <span className="fact">{f.fact}</span>
-              </Reveal>
+          <div className="works">
+            {/* 01 FriendSim：三张界面叠在一张台上 */}
+            <a href="/products/friendsim" className="work w-7" onClick={open("friendsim")}>
+              <WorkHead p={P("friendsim")} n="01" />
+              <h3 className={`work-name ${isLatinName(P("friendsim").name) ? "lat" : ""}`}>
+                {P("friendsim").name}
+              </h3>
+              <p className="work-tag">{P("friendsim").tagline}</p>
+              <Mask delay={0.04}>
+                <div className="plate plate--fan">
+                  <figure className="phone">
+                    <img src="/media/shots/friendsim-hear.webp" alt="FriendSim 引导页" loading="lazy" />
+                  </figure>
+                  <figure className="phone">
+                    <img src="/media/shots/friendsim-hello.webp" alt="FriendSim 对话界面" loading="lazy" />
+                  </figure>
+                </div>
+              </Mask>
+            </a>
+
+            {/* 02 明青柯：单张竖屏 */}
+            <a href="/products/mingqingke" className="work w-5" onClick={open("mingqingke")}>
+              <WorkHead p={P("mingqingke")} n="02" />
+              <h3 className="work-name">{P("mingqingke").name}</h3>
+              <p className="work-tag">{P("mingqingke").tagline}</p>
+              <Mask delay={0.08}>
+                <div className="plate plate--tall">
+                  <img
+                    src="/media/shots/mingqingke-chat.webp"
+                    alt="明青柯网页版对话界面"
+                    loading="lazy"
+                  />
+                </div>
+              </Mask>
+            </a>
+
+            {/* 03 事件视界：真实渲染的深色画面 */}
+            <a href="/products/event-horizon" className="work w-7" onClick={open("event-horizon")}>
+              <WorkHead p={P("event-horizon")} n="03" />
+              <h3 className="work-name">{P("event-horizon").name}</h3>
+              <Mask delay={0.04}>
+                <div className="plate plate--wide">
+                  <img src="/media/shots/blackhole.webp" alt="事件视界 的参考渲染画面" loading="lazy" />
+                </div>
+              </Mask>
+              <div className="cap">
+                <span>
+                  <b>逐像素积分</b> 零测地线 · 引力透镜 · 多普勒集束
+                </span>
+                <span>可在站内运行</span>
+              </div>
+            </a>
+
+            {/* 04 牵丝戏 */}
+            <a href="/products/qiansixi" className="work w-5" onClick={open("qiansixi")}>
+              <WorkHead p={P("qiansixi")} n="04" />
+              <h3 className="work-name">{P("qiansixi").name}</h3>
+              <Mask delay={0.04}>
+                <div className="plate plate--wide">
+                  <img src="/media/shots/qiansixi-10s.webp" alt="牵丝戏 渲染画面" loading="lazy" />
+                </div>
+              </Mask>
+            </a>
+
+            {/* 05 SCOPE：字排 */}
+            <a href="/products/scope" className="work w-4" onClick={open("scope")}>
+              <WorkHead p={P("scope")} n="05" />
+              <Mask delay={0.08}>
+                <div className="typeplate">
+                  <div>
+                    <div className="big">SCOPE</div>
+                    <div className="spec">
+                      <span>com.scope.app</span>
+                      <span>v1.2.2 · Apache-2.0</span>
+                    </div>
+                  </div>
+                  <div className="row">
+                    <span className="small">三种身份 同一套系统操作</span>
+                    <img className="icon" src="/media/icons/scope.png" alt="" aria-hidden="true" />
+                  </div>
+                </div>
+              </Mask>
+            </a>
+
+            {/* 06 Vela：字排 + 图标 */}
+            <a href="/products/vela" className="work w-4" onClick={open("vela")}>
+              <WorkHead p={P("vela")} n="06" />
+              <Mask delay={0.08}>
+                <div className="typeplate">
+                  <div>
+                    <div className="big">VELA</div>
+                    <div className="spec">
+                      <span>com.vela.camera</span>
+                      <span>v1.2.0 · AGSL</span>
+                    </div>
+                  </div>
+                  <div className="row">
+                    <span className="small">取景框上的一层玻璃</span>
+                  </div>
+                </div>
+              </Mask>
+            </a>
+
+            {/* 07 Aven */}
+            <a href="/products/aven" className="work w-4" onClick={open("aven")}>
+              <WorkHead p={P("aven")} n="07" />
+              <Mask delay={0.12}>
+                <div className="typeplate typeplate--sm">
+                  <div>
+                    <div className="big">AVEN</div>
+                    <div className="spec">
+                      <span>v1.1.2</span>
+                    </div>
+                  </div>
+                  <div className="row">
+                    <img className="icon" src="/media/icons/aven.svg" alt="" aria-hidden="true" />
+                  </div>
+                </div>
+              </Mask>
+            </a>
+          </div>
+
+          {/* 其余按索引排 */}
+          <div className="index">
+            {rest.map((p, i) => (
+              <a
+                key={p.slug}
+                href={`/products/${p.slug}`}
+                className="index-row"
+                onClick={open(p.slug)}
+              >
+                <span className="idx-num">{String(i + 8).padStart(2, "0")}</span>
+                <span className="idx-name">
+                  {p.icon ? (
+                    <img
+                      src={p.icon.endsWith(".png") ? `/media/icons/${p.icon}` : `/media/icons/${p.icon}.svg`}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  ) : null}
+                  {p.name}
+                </span>
+                <span className="idx-cat">
+                  {categories.find((c2) => c2.id === p.category)?.name}
+                </span>
+                <span className="idx-ver">{p.version ? `v${p.version}` : "—"}</span>
+                <span className="idx-st" data-s={p.status}>
+                  {statusLabel[p.status]}
+                </span>
+                <IconArrowUpRight className="idx-go" width={14} height={14} />
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section" id="updates">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <Reveal>
-                <p className="eyebrow">Changelog</p>
-              </Reveal>
-              <Reveal delay={0.06}>
-                <h2 className="section-title">最近的版本</h2>
-              </Reveal>
-            </div>
-            <Reveal delay={0.1}>
-              <div>
-                <p className="section-sub">
-                  条目来自各项目的 CHANGELOG 与构建产物；日期就是文件日期。
-                </p>
-                <Link to="/updates" className="link-arrow" style={{ marginTop: 14 }}>
-                  全部动态
-                  <IconArrow width={14} height={14} />
-                </Link>
-              </div>
+      {/* ---------- 记录 ---------- */}
+      <section className="sec" id="records">
+        <div className="shell">
+          <div className="sec-head">
+            <Reveal>
+              <h2 className="h2">记录</h2>
+            </Reveal>
+            <Reveal className="aside" delay={0.08}>
+              <span className="micro">Records — from changelog</span>
+              <p>日期就是文件日期 版本就是构建产物里的版本</p>
             </Reveal>
           </div>
 
-          <div className="updates">
-            {updates.slice(0, 5).map((u, i) => (
-              <Reveal key={`${u.slug}-${u.version}-${i}`} delay={i * 0.04}>
-                <Link
-                  to={`/products/${u.slug}`}
-                  className="update-row"
-                  style={{ ["--accent" as string]: u.accent }}
-                >
-                  <span className="update-date">{u.date}</span>
-                  <div className="update-main">
-                    <h3>
-                      <span className="update-dot" />
-                      {u.project}
-                      <span className="update-ver">v{u.version}</span>
-                    </h3>
-                    <ul className="update-notes">
-                      {u.notes.slice(0, 2).map((n, j) => (
-                        <li key={j}>{n}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <IconArrowUpRight className="update-go" width={16} height={16} />
+          <div className="records">
+            <div className="rec-aside">
+              <div className="sticky">
+                <span className="micro">Latest</span>
+                <p>只记录发生过的事 没有计划中的功能 也没有估算中的进度</p>
+                <Link to="/updates" className="tlink" style={{ marginTop: 14 }}>
+                  全部记录 <IconArrow width={13} height={13} />
                 </Link>
-              </Reveal>
-            ))}
+              </div>
+            </div>
+
+            <div className="rec-list">
+              {updates.slice(0, 6).map((u, i) => (
+                <Reveal key={`${u.slug}-${u.version}-${i}`} delay={i * 0.04}>
+                  <Link to={`/products/${u.slug}`} className="rec">
+                    <span className="rec-date">{u.date}</span>
+                    <div>
+                      <div className="rec-title">
+                        {u.project}
+                        <span>v{u.version}</span>
+                      </div>
+                      <ul className="rec-notes">
+                        {u.notes.slice(0, 2).map((n, j) => (
+                          <li key={j}>{n}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <span className="rec-art">{u.artifact ?? ""}</span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section" id="creed">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <Reveal>
-                <p className="eyebrow">Design Philosophy</p>
-              </Reveal>
-              <Reveal delay={0.06}>
-                <h2 className="section-title">三条不变的判断</h2>
-              </Reveal>
-            </div>
+      {/* ---------- 方法 ---------- */}
+      <section className="sec" id="method">
+        <div className="shell">
+          <div className="sec-head">
+            <Reveal>
+              <h2 className="h2">方法</h2>
+            </Reveal>
+            <Reveal className="aside" delay={0.08}>
+              <span className="micro">Method — 三条判断</span>
+            </Reveal>
           </div>
 
-          <div className="creed">
+          <div className="method">
             {philosophy.map((p, i) => (
-              <Reveal className="creed-item" key={p.title} delay={i * 0.05}>
+              <Reveal className="method-item" key={p.title} delay={i * 0.05}>
+                <span className="n">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
               </Reveal>
@@ -287,27 +380,55 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section" id="about">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <Reveal>
-                <p className="eyebrow">Studio</p>
-              </Reveal>
-              <Reveal delay={0.06}>
-                <h2 className="section-title">一个人的工作室</h2>
-              </Reveal>
-            </div>
-            <Reveal delay={0.1}>
-              <p className="section-sub">{aboutParagraphs[0]}</p>
+      {/* ---------- 工作室 ---------- */}
+      <section className="sec" id="studio">
+        <div className="shell">
+          <div className="sec-head">
+            <Reveal>
+              <h2 className="h2">工作室</h2>
+            </Reveal>
+            <Reveal className="aside" delay={0.08}>
+              <span className="micro">Studio — one person</span>
             </Reveal>
           </div>
-          <Reveal>
-            <Link to="/about" className="link-arrow">
-              关于青器
-              <IconArrow width={14} height={14} />
-            </Link>
-          </Reveal>
+
+          <div className="studio">
+            <Reveal className="studio-lead">
+              {site.name}
+              <span className="red"> ·</span> 一个人 一间屋子 一堆真机
+            </Reveal>
+            <div className="studio-note">
+              <Reveal delay={0.06}>
+                <p>
+                  软件可以安静一点 不必每个界面都在喊 我做的多是系统不给的小功能 和一些需要耐心的界面
+                </p>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <div style={{ display: "grid", gap: 8 }}>
+                  <a className="contact-row" href={c.github} target="_blank" rel="noreferrer noopener">
+                    <IconGithub width={13} height={13} />
+                    <b>Mingqingke</b>
+                  </a>
+                  <span className="contact-row">
+                    <IconWeChat width={13} height={13} />
+                    <b>{c.wechat}</b>
+                  </span>
+                  <span className="contact-row">
+                    <IconQQ width={13} height={13} />
+                    <b>{c.qq}</b>
+                  </span>
+                  <span className="contact-row">
+                    <IconDouyin width={13} height={13} />
+                    <b>{c.douyin}</b>
+                  </span>
+                  <a className="contact-row" href={`mailto:${c.mail}`}>
+                    <IconMail width={13} height={13} />
+                    <b>{c.mail}</b>
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+          </div>
         </div>
       </section>
     </>

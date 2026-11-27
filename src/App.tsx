@@ -72,13 +72,20 @@ function Intro({ onDone }: { onDone: () => void }) {
           animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         >
-          <IconMark width={44} height={44} style={{ color: "var(--celadon)" }} />
+          <IconMark width={40} height={40} style={{ color: "var(--red)" }} />
         </motion.div>
         <motion.div
+          className="intro-line"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformOrigin: "center" }}
+        />
+        <motion.div
           className="intro-word"
-          initial={{ opacity: 0, letterSpacing: "0.6em" }}
-          animate={{ opacity: 1, letterSpacing: "0.28em" }}
-          transition={{ duration: 1.05, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, letterSpacing: "0.5em" }}
+          animate={{ opacity: 1, letterSpacing: "0.24em" }}
+          transition={{ duration: 1, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
         >
           {site.name}
         </motion.div>
@@ -88,7 +95,7 @@ function Intro({ onDone }: { onDone: () => void }) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          {site.latin} — Independent Digital Product Studio
+          {site.latin} · Independent Product Studio
         </motion.div>
       </div>
       <span className="intro-hint">点击任意处进入</span>

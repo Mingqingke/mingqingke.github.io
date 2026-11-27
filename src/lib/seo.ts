@@ -20,17 +20,17 @@ export function seoFor(pathname: string): Seo {
 
   if (clean === "/") {
     return {
-      title: `${site.name} ${site.latin} · 独立数字产品工作室`,
+      title: `${site.name} ${site.latin} · 独立产品工作室`,
       description:
-        "青器是一个人的工作室：Android 系统工具、对话与 AI、系统层交互与网页实验。版本、体积与截图都来自真实项目。",
+        "行间是一个人的独立产品工作室 做 Android 与 Web 上的小工具 系统 权限 对话 相机 档案 版本与截图都来自真实项目",
       path: "/",
     };
   }
 
   if (clean === "/products") {
     return {
-      title: `全部项目 · ${projects.length} 个 · ${site.name}`,
-      description: `青器工作室全部 ${projects.length} 个项目：Android 系统工具、AI 对话、系统层交互与网页实验，含版本、技术与真实截图。`,
+      title: `全部作品 · ${projects.length} 件 · ${site.name}`,
+      description: `行间工作室全部 ${projects.length} 件作品 Android 系统工具 AI 对话 系统层交互 网页实验 含版本 技术与真实截图`,
       path: "/products",
     };
   }
@@ -48,8 +48,8 @@ export function seoFor(pathname: string): Seo {
 
   if (clean === "/updates") {
     return {
-      title: `版本与进展 · ${site.name}`,
-      description: "所有项目的真实版本记录：构建产物、CHANGELOG 条目与发布日期。",
+      title: `记录 · ${site.name}`,
+      description: "所有作品的真实版本记录 构建产物 CHANGELOG 条目 发布日期",
       path: "/updates",
     };
   }
@@ -57,14 +57,14 @@ export function seoFor(pathname: string): Seo {
   if (clean === "/about") {
     return {
       title: `关于 · ${site.name} ${site.latin}`,
-      description: "一个人的独立数字产品工作室：做什么、怎么验证、网站里的数据从哪来。",
+      description: "一个人的独立产品工作室 做什么 怎么验证 网站里的数据从哪来",
       path: "/about",
     };
   }
 
   return {
     title: `页面不存在 · ${site.name}`,
-    description: "这个页面不存在或已经移动。",
+    description: "这个地址不存在 或者那一页已经改过名字",
     path: clean,
     robots: "noindex",
   };

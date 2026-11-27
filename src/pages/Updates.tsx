@@ -4,68 +4,65 @@ import { Reveal } from "../components/Reveal";
 import { IconArrowUpRight } from "../components/Icons";
 
 export function Updates() {
-  const years = Array.from(new Set(updates.map((u) => u.date.slice(0, 4)))).sort((a, b) => (a < b ? 1 : -1));
+  const years = Array.from(new Set(updates.map((u) => u.date.slice(0, 4)))).sort((a, b) =>
+    a < b ? 1 : -1,
+  );
 
   return (
-    <div className="wrap">
+    <div className="shell">
       <div className="page-head">
         <Reveal>
-          <p className="eyebrow">Changelog · {updates.length}</p>
+          <span className="micro">Records — {updates.length}</span>
         </Reveal>
-        <Reveal delay={0.05}>
-          <h1 className="page-title">版本与进展</h1>
+        <Reveal delay={0.04}>
+          <h1 className="page-title">记录</h1>
         </Reveal>
-        <Reveal delay={0.1}>
+        <Reveal delay={0.08}>
           <p className="page-lede">
-            只记录发生过的事：构建产物、CHANGELOG 条目、发布日。{counts.released} 个已发布，
-            {counts.developing} 个在开发，{counts.experimental} 个停在验证阶段。
+            只记录发生过的事 构建产物 CHANGELOG 条目 发布日
+            {counts.released} 件已发布 {counts.developing} 件在开发 {counts.experimental} 件停在验证
           </p>
         </Reveal>
       </div>
 
       {years.map((y) => (
-        <section key={y} style={{ marginBottom: 24 }}>
+        <section key={y} style={{ marginTop: "clamp(28px,3.4vw,48px)" }}>
           <div
             style={{
               display: "flex",
-              alignItems: "center",
+              alignItems: "baseline",
               gap: 16,
-              padding: "18px 0",
-              borderTop: "1px solid var(--line)",
+              paddingBottom: 10,
+              borderBottom: "1px solid var(--ink)",
             }}
           >
-            <span className="eyebrow">{y}</span>
-            <span style={{ flex: 1, height: 1, background: "var(--line)" }} />
-            <span className="eyebrow">
+            <span className="serif" style={{ fontSize: 22 }}>
+              {y}
+            </span>
+            <span className="micro" style={{ marginLeft: "auto" }}>
               {updates.filter((u) => u.date.startsWith(y)).length} 条
             </span>
           </div>
 
-          <div className="updates">
+          <div>
             {updates
               .filter((u) => u.date.startsWith(y))
               .map((u, i) => (
-                <Reveal key={`${u.slug}-${u.version}-${i}`} delay={Math.min(i * 0.03, 0.2)}>
-                  <Link
-                    to={`/products/${u.slug}`}
-                    className="update-row"
-                    style={{ ["--accent" as string]: u.accent }}
-                  >
-                    <span className="update-date">{u.date.slice(5)}</span>
-                    <div className="update-main">
-                      <h3>
-                        <span className="update-dot" />
+                <Reveal key={`${u.slug}-${u.version}-${i}`} delay={Math.min(i * 0.02, 0.16)}>
+                  <Link to={`/products/${u.slug}`} className="rec">
+                    <span className="rec-date">{u.date.slice(5)}</span>
+                    <div>
+                      <div className="rec-title">
                         {u.project}
-                        <span className="update-ver">v{u.version}</span>
-                      </h3>
-                      <ul className="update-notes">
+                        <span>v{u.version}</span>
+                      </div>
+                      <ul className="rec-notes">
                         {u.notes.map((n, j) => (
                           <li key={j}>{n}</li>
                         ))}
                       </ul>
-                      {u.artifact && <div className="update-artifact">{u.artifact}</div>}
                     </div>
-                    <IconArrowUpRight className="update-go" width={16} height={16} />
+                    <span className="rec-art">{u.artifact ?? ""}</span>
                   </Link>
                 </Reveal>
               ))}
@@ -73,9 +70,9 @@ export function Updates() {
         </section>
       ))}
 
-      <div style={{ padding: "12px 0 40px" }}>
-        <Link to="/products" className="link-arrow">
-          回到全部项目 <IconArrowUpRight width={14} height={14} />
+      <div style={{ padding: "34px 0 10px" }}>
+        <Link to="/products" className="tlink">
+          全部作品 <IconArrowUpRight width={13} height={13} />
         </Link>
       </div>
     </div>

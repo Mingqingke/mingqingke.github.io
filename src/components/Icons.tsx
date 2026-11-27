@@ -4,7 +4,7 @@ const base = (p: SVGProps<SVGSVGElement>) => ({
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.5,
+  strokeWidth: 1.4,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   width: 16,
@@ -15,22 +15,22 @@ const base = (p: SVGProps<SVGSVGElement>) => ({
 
 export const IconSearch = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
-    <circle cx="11" cy="11" r="6.5" />
-    <path d="m16 16 4.5 4.5" />
+    <circle cx="11" cy="11" r="6.4" />
+    <path d="m15.8 15.8 4.2 4.2" />
   </svg>
 );
 
 export const IconArrow = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
     <path d="M4 12h15" />
-    <path d="m13 6 6 6-6 6" />
+    <path d="m13.5 6.5 5.5 5.5-5.5 5.5" />
   </svg>
 );
 
 export const IconArrowUpRight = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
     <path d="M7 17 17 7" />
-    <path d="M8 7h9v9" />
+    <path d="M8.5 7H17v8.5" />
   </svg>
 );
 
@@ -42,7 +42,7 @@ export const IconClose = (p: SVGProps<SVGSVGElement>) => (
 
 export const IconMenu = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
-    <path d="M4 8h16M4 16h16" />
+    <path d="M3 8h18M3 16h18" />
   </svg>
 );
 
@@ -52,25 +52,48 @@ export const IconGithub = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-export const IconDownload = (p: SVGProps<SVGSVGElement>) => (
+export const IconMail = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
-    <path d="M12 3v12" />
-    <path d="m7 11 5 5 5-5" />
-    <path d="M4 20h16" />
+    <rect x="2.6" y="5" width="18.8" height="14" rx="1.4" />
+    <path d="m3.4 6.2 8.6 6.4 8.6-6.4" />
+  </svg>
+);
+
+/** 微信：两个相扣的气泡（自绘，不是官方标识） */
+export const IconWeChat = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <path d="M9.4 3.6c3.6 0 6.4 2.2 6.4 5s-2.8 5-6.4 5c-.7 0-1.4-.1-2-.3L4 15l.9-2.4C3.7 11.6 3 10.2 3 8.6c0-2.8 2.8-5 6.4-5Z" />
+    <path d="M13.6 10.4c3 0 5.4 1.9 5.4 4.2 0 1.3-.7 2.5-1.8 3.2l.7 1.9-2.7-1.2c-.5.1-1.1.2-1.6.2-3 0-5.4-1.9-5.4-4.1" />
+  </svg>
+);
+
+/** QQ：圆环里的一枚小点（自绘，不是官方标识） */
+export const IconQQ = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="8.4" />
+    <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+/** 抖音：一条错位的音符线（自绘，不是官方标识） */
+export const IconDouyin = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <path d="M14.5 3v9.6a3.4 3.4 0 1 1-3.4-3.4c.3 0 .6 0 .9.1" />
+    <path d="M14.5 6.2c.7 2 2.4 3.4 4.6 3.6" />
   </svg>
 );
 
 export const IconPlay = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
-    <circle cx="12" cy="12" r="8.5" />
-    <path d="M10.4 8.8 15.2 12l-4.8 3.2z" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="8.4" />
+    <path d="M10.6 8.8 15.2 12l-4.6 3.2z" fill="currentColor" stroke="none" />
   </svg>
 );
 
+/** 品牌标记：两道细线之间落下一枚方点 —— 字在行间 */
 export const IconMark = (p: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden {...p}>
-    <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6" stroke="currentColor" strokeWidth="1.4" />
-    <rect x="8.3" y="8.3" width="7.4" height="7.4" rx="2.2" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
-    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+    <path d="M2.5 7.5h19M2.5 16.5h19" stroke="currentColor" strokeWidth="1.3" />
+    <rect x="5" y="10.6" width="3.4" height="3.4" fill="currentColor" />
   </svg>
 );

@@ -26,7 +26,7 @@ function page(route, { noindex = false } = {}) {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#site`,
         url: `${SITE_URL}/`,
-        name: "青器 QINGQI",
+        name: "行间 INTERLINE",
         inLanguage: "zh-CN",
         description: seoFor("/").description,
         publisher: { "@id": `${SITE_URL}/#studio` },
@@ -34,7 +34,7 @@ function page(route, { noindex = false } = {}) {
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#studio`,
-        name: "青器 QINGQI",
+        name: "行间 INTERLINE",
         url: `${SITE_URL}/`,
         sameAs: ["https://github.com/Mingqingke"],
       },

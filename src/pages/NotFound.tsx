@@ -3,19 +3,21 @@ import { IconArrow } from "../components/Icons";
 
 export function NotFound() {
   return (
-    <div className="wrap">
-      <div className="notfound">
+    <div className="shell">
+      <div className="nf">
+        <span className="micro">404 — Not found</span>
         <span className="big">404</span>
-        <h1 className="page-title" style={{ marginTop: 0, fontSize: "clamp(26px,4vw,44px)" }}>
-          这个页面不存在
-        </h1>
-        <p style={{ color: "var(--ink-2)", maxWidth: "40ch" }}>
-          链接可能已经改过，或者这个项目还没有详情页。
+        <p className="body" style={{ maxWidth: "36ch" }}>
+          这个地址不存在 或者那一页已经改过名字
         </p>
-        <Link className="btn btn-solid" to="/products" style={{ marginTop: 8 }}>
-          回到全部项目
-          <IconArrow width={15} height={15} />
-        </Link>
+        <div style={{ display: "flex", gap: 20, marginTop: 6 }}>
+          <Link className="tlink" to="/products">
+            全部作品 <IconArrow width={13} height={13} />
+          </Link>
+          <Link className="tlink" to="/">
+            回首页
+          </Link>
+        </div>
       </div>
     </div>
   );

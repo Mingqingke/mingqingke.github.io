@@ -66,25 +66,25 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
           onClick={onClose}
           role="dialog"
           aria-modal="true"
-          aria-label="搜索产品"
+          aria-label="搜索作品"
         >
           <motion.div
             className="palette"
-            initial={{ opacity: 0, y: -14, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.99 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="palette-input">
-              <IconSearch width={16} height={16} style={{ color: "var(--ink-3)" }} />
+              <IconSearch width={15} height={15} style={{ color: "var(--ink-3)" }} />
               <input
                 ref={inputRef}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 onKeyDown={onKey}
-                placeholder="搜索产品、技术或功能"
-                aria-label="搜索产品、技术或功能"
+                placeholder="搜索作品 技术 功能"
+                aria-label="搜索作品 技术 功能"
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -95,8 +95,8 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
 
             <div className="palette-list" role="listbox" aria-label="搜索结果">
               {results.length === 0 && (
-                <div className="empty" style={{ padding: "36px 0" }}>
-                  没有匹配的项目
+                <div className="empty" style={{ padding: "32px 18px" }}>
+                  没有匹配的作品
                 </div>
               )}
               {results.map((p, i) => (
@@ -111,27 +111,25 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
                 >
                   <span
                     style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: 3,
-                      background: p.accent,
+                      width: 6,
+                      height: 6,
+                      borderRadius: 6,
+                      background: p.status === "released" ? "var(--red)" : "var(--line-2)",
                       flex: "none",
                     }}
                   />
-                  <span>
-                    <span className="nm">{p.name}</span>{" "}
-                    <span className="sub">{statusLabel[p.status]}</span>
-                  </span>
+                  <span className="nm">{p.name}</span>
+                  <span className="sub">{statusLabel[p.status]}</span>
                   <span className="tag">{p.tagline}</span>
                 </div>
               ))}
             </div>
 
             <div className="palette-foot">
-              <span>↑ ↓ 选择</span>
+              <span>↑↓ 选择</span>
               <span>↵ 打开</span>
               <span>esc 关闭</span>
-              <span style={{ marginLeft: "auto" }}>{results.length} 个结果</span>
+              <span style={{ marginLeft: "auto" }}>{results.length} 项</span>
             </div>
           </motion.div>
         </motion.div>

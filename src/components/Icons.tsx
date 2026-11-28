@@ -93,7 +93,8 @@ export const IconPlay = (p: SVGProps<SVGSVGElement>) => (
 /** 品牌标记：两个错开一格的方块 */
 export const IconMark = (p: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden {...p}>
-    <rect x="3" y="3" width="12" height="12" stroke="currentColor" strokeWidth="1.6" />
-    <rect x="9" y="9" width="12" height="12" fill="currentColor" />
+    <path d="M2 12h6.4" stroke="currentColor" strokeWidth="1.5" />
+    <circle cx="12" cy="12" r="3.4" fill="currentColor" />
+    <path d="M15.6 12H22" stroke="currentColor" strokeWidth="1.5" />
   </svg>
 );

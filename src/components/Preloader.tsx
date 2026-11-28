@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const WORD = "OFFSET".split("");
+const WORD = "NODAL".split("");
 
 /**
  * 开场：一道光掠过标记，标记的两个方块对齐成形状，字从下面升上来，然后整块抬起。
@@ -103,7 +103,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.15 }}
         >
-          独立产品工作室
+          独立软件工作室
         </motion.span>
       </div>
 

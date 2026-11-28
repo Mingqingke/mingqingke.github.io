@@ -1,14 +1,14 @@
 export const site = {
-  name: "OFFSET",
-  latin: "OFFSET",
-  cn: "偏移",
+  name: "NODAL",
+  latin: "NODAL",
+  cn: "",
   domain: "https://mingqingke.github.io",
-  tagline: "把复杂收进去 把简单留给你",
-  description: "一个人的独立产品工作室 做 Android 与 Web 上的软件 十七件 全部真机跑过",
+  tagline: "独立的软件工作室 安卓与网页",
+  description: "NODAL 是一个人的独立软件工作室 十七件安卓与网页作品 从系统工具到对话 相机 档案",
   intro:
-    "一个人写的十七件软件 系统 权限 对话 相机 档案 都有能装上的包 或者能直接打开的页面",
+    "一个人写的十七件软件 系统 权限 对话 相机 档案 每一件都有能装上的包 或者能直接打开的页面",
   heroLines: ["把复杂收进去", "把简单留给你"],
-  heroNote: "系统 权限 对话 相机 档案 十七件里 七件已发布 八件在做 两件停在验证",
+  heroNote: "十七件 Android 与 Web 软件 一个人做完",
   since: "2026",
   contacts: {
     github: "https://github.com/Mingqingke",
@@ -19,14 +19,13 @@ export const site = {
   },
 };
 
-/** 品牌名候选 当前用第一个 名字集中在 site.ts */
-export const brandCandidates = [
-  { latin: "OFFSET", cn: "偏移", idea: "位移 也是胶印套色轻微错位的那一下 动画本质上就是偏移", mark: "两个错开一格的方块" },
-  { latin: "BASELINE", cn: "基线", idea: "排印里一切对齐的那条线", mark: "一条横线 一枚坐在线上的方块" },
-  { latin: "KERN", cn: "字距", idea: "决定气质的那零点几毫米", mark: "两个字母被推开一道缝" },
-  { latin: "VESPER", cn: "长庚", idea: "黄昏最亮的一颗星 收工前最后一眼", mark: "地平线上一枚亮点" },
-  { latin: "HALFTONE", cn: "半调", idea: "用网点把连续变成离散 数字图像的起点", mark: "渐变的点阵" },
-];
+/** 品牌概念：节点与连接。标记是一条被节点打断的连线。 */
+export const brand = {
+  name: "NODAL",
+  role: "独立软件工作室",
+  scope: "ANDROID × WEB",
+  idea: "节点 连接 结构与关系",
+};
 
 export const foundations = [
   {
@@ -70,12 +69,9 @@ export const aboutParagraphs = [
   "页面里的版本号 体积 日期 都从项目文件里读出来 没有截图的项目只做字体与色块 不拿概念图冒充界面",
 ];
 
-/** 宣言区：逐词点亮的那一段 */
 export const manifesto = [
   "软件可以安静",
   "不必每个界面都在喊",
   "我做的是系统不给的小功能",
   "和一些需要耐心的界面",
-  "它们不追热点",
-  "但都能装 能用 能留着",
 ];

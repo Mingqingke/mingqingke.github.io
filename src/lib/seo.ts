@@ -20,9 +20,9 @@ export function seoFor(pathname: string): Seo {
 
   if (clean === "/") {
     return {
-      title: `${site.name} · 独立产品工作室`,
+      title: `${site.name} · 独立软件工作室`,
       description:
-        "OFFSET 是一个人的独立产品工作室 十七件 Android 与 Web 软件 系统 权限 对话 相机 档案 版本与截图都来自真实项目",
+        "NODAL 是一个人的独立软件工作室 十七件 Android 与 Web 软件 系统 权限 对话 相机 档案 版本与截图都来自真实项目",
       path: "/",
     };
   }
@@ -30,7 +30,7 @@ export function seoFor(pathname: string): Seo {
   if (clean === "/products") {
     return {
       title: `全部作品 · ${projects.length} 件 · ${site.name}`,
-      description: `OFFSET 全部 ${projects.length} 件作品 Android 系统工具 AI 对话 系统层交互 网页实验 含版本 技术与真实截图`,
+      description: `NODAL 全部 ${projects.length} 件作品 Android 系统工具 AI 对话 系统层交互 网页实验 含版本 技术与真实截图`,
       path: "/products",
     };
   }
@@ -57,7 +57,7 @@ export function seoFor(pathname: string): Seo {
   if (clean === "/about") {
     return {
       title: `关于 · ${site.name}`,
-      description: "一个人的独立产品工作室 做什么 怎么验证 网站里的数据从哪来",
+      description: "一个人的独立软件工作室 做什么 怎么验证 网站里的数据从哪来",
       path: "/about",
     };
   }

@@ -6,6 +6,7 @@ import { App } from "./App";
 import "./styles.css";
 import "./offset.css";
 import "./system.css";
+import "./nodal.css";
 
 const container = document.getElementById("root");
 

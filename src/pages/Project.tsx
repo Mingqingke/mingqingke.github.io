@@ -27,7 +27,7 @@ const isLatinName = (name: string) => /^[\x00-\x7F]/.test(name);
 
 /** 交互类产品没有可公开截图时，用它们真实的形状语言做一段形变示意 */
 function CapsuleDemo({ label }: { label: string }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   useEffect(() => {
     const t = setInterval(() => setOpen((v) => !v), 2800);
     return () => clearInterval(t);

@@ -23,9 +23,6 @@ export function Products() {
   return (
     <div className="shell">
       <div className="page-head">
-        <Reveal>
-          <span className="micro">Index — {counts.total} works</span>
-        </Reveal>
         <Reveal delay={0.04}>
           <h1 className="page-title">全部作品</h1>
         </Reveal>

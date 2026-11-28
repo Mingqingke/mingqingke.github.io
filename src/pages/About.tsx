@@ -17,9 +17,6 @@ export function About() {
   return (
     <div className="shell">
       <div className="page-head">
-        <Reveal>
-          <span className="micro">Studio — {site.since}</span>
-        </Reveal>
         <Reveal delay={0.04}>
           <h1 className="page-title">
             {site.name}

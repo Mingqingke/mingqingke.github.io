@@ -5,6 +5,7 @@ import { MotionConfig } from "motion/react";
 import { App } from "./App";
 import "./styles.css";
 import "./offset.css";
+import "./system.css";
 
 const container = document.getElementById("root");
 

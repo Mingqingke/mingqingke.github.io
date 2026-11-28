@@ -247,8 +247,7 @@ export function Project() {
           <section className="p-sec" id="about">
             <div className="p-sec-head">
               <h2>关于</h2>
-              <span className="micro">Introduction</span>
-            </div>
+              </div>
             <div className="prose">
               {project.intro.map((p, i) => (
                 <Reveal key={i} delay={i * 0.04}>
@@ -261,8 +260,7 @@ export function Project() {
           <section className="p-sec" id="features">
             <div className="p-sec-head">
               <h2>能力</h2>
-              <span className="micro">Core features</span>
-            </div>
+              </div>
             <div className="feature-list">
               {project.features.map((f, i) => (
                 <Reveal className="feature" key={f.title} delay={i * 0.03}>
@@ -277,8 +275,7 @@ export function Project() {
           <section className="p-sec" id="visual">
             <div className="p-sec-head">
               <h2>界面</h2>
-              <span className="micro">Visual</span>
-            </div>
+              </div>
             {shots.length > 0 ? (
               <>
                 <div className="sheet">
@@ -303,8 +300,7 @@ export function Project() {
           <section className="p-sec" id="tech">
             <div className="p-sec-head">
               <h2>技术</h2>
-              <span className="micro">Technical</span>
-            </div>
+              </div>
             <div className="tech-row">
               {project.tech.map((t) => (
                 <span className="tech" key={t}>
@@ -317,8 +313,7 @@ export function Project() {
           <section className="p-sec" id="release">
             <div className="p-sec-head">
               <h2>版本</h2>
-              <span className="micro">Releases</span>
-            </div>
+              </div>
             <div className="rel-list">
               {project.releases.map((r, i) => (
                 <Reveal className="rel" key={`${r.version}-${i}`} delay={i * 0.03}>
@@ -340,8 +335,7 @@ export function Project() {
           <section className="p-sec" id="access">
             <div className="p-sec-head">
               <h2>入口</h2>
-              <span className="micro">Access</span>
-            </div>
+              </div>
             <div className="link-list">
               {links.repo && (
                 <a className="link-row" href={links.repo} target="_blank" rel="noreferrer noopener">
@@ -376,8 +370,7 @@ export function Project() {
           <section className="p-sec" id="related">
             <div className="p-sec-head">
               <h2>相关</h2>
-              <span className="micro">Related</span>
-            </div>
+              </div>
             <div className="link-list">
               {related.map((p) => (
                 <a

@@ -41,7 +41,6 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
           <button className="search-btn" onClick={onSearch} aria-label="搜索作品">
             <IconSearch width={14} height={14} />
             <span>搜索</span>
-            <kbd>/</kbd>
           </button>
           <button
             className="nav-burger"

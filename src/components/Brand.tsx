@@ -5,9 +5,8 @@ import { IconMark } from "./Icons";
 export function Brand({ asLink = true }: { asLink?: boolean }) {
   const inner = (
     <>
-      <IconMark className="brand-mark" width={20} height={20} />
-      <span className="brand-cn">{site.name}</span>
-      <span className="brand-lat">{site.latin}</span>
+      <IconMark className="brand-mark" width={15} height={15} />
+      <span className="brand-word">{site.name}</span>
     </>
   );
   if (!asLink) return <div className="brand">{inner}</div>;

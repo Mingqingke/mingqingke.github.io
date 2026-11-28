@@ -1,14 +1,14 @@
 export const site = {
-  name: "行间",
-  latin: "INTERLINE",
+  name: "OFFSET",
+  latin: "OFFSET",
+  cn: "偏移",
   domain: "https://mingqingke.github.io",
   tagline: "把复杂收进去 把简单留给你",
-  description: "行间是一个人的独立产品工作室 做 Android 与 Web 上的小工具",
+  description: "一个人的独立产品工作室 做 Android 与 Web 上的软件 十七件 全部真机跑过",
   intro:
-    "一个人写 一个人维护 系统工具 对话 相机 档案 都真的装在自己手机上跑过 版本和日期全部来自项目文件",
+    "一个人写的十七件软件 系统 权限 对话 相机 档案 都有能装上的包 或者能直接打开的页面",
   heroLines: ["把复杂收进去", "把简单留给你"],
-  heroNote:
-    "十七件作品 七件已发布 八件在做 两件停在验证 每一件都能装 或者能直接打开",
+  heroNote: "系统 权限 对话 相机 档案 十七件里 七件已发布 八件在做 两件停在验证",
   since: "2026",
   contacts: {
     github: "https://github.com/Mingqingke",
@@ -19,7 +19,15 @@ export const site = {
   },
 };
 
-/** 三件真实存在的事：不是宣言，是这些项目共同依赖的底座 */
+/** 品牌名候选 当前用第一个 名字集中在 site.ts */
+export const brandCandidates = [
+  { latin: "OFFSET", cn: "偏移", idea: "位移 也是胶印套色轻微错位的那一下 动画本质上就是偏移", mark: "两个错开一格的方块" },
+  { latin: "BASELINE", cn: "基线", idea: "排印里一切对齐的那条线", mark: "一条横线 一枚坐在线上的方块" },
+  { latin: "KERN", cn: "字距", idea: "决定气质的那零点几毫米", mark: "两个字母被推开一道缝" },
+  { latin: "VESPER", cn: "长庚", idea: "黄昏最亮的一颗星 收工前最后一眼", mark: "地平线上一枚亮点" },
+  { latin: "HALFTONE", cn: "半调", idea: "用网点把连续变成离散 数字图像的起点", mark: "渐变的点阵" },
+];
+
 export const foundations = [
   {
     index: "01",
@@ -52,7 +60,7 @@ export const philosophy = [
   },
   {
     title: "动效用于理解",
-    body: "形变告诉人从哪里来 到哪里去 弹簧可以被打断 系统说减少动态 就真的不动",
+    body: "位移告诉人从哪里来 到哪里去 弹簧可以被打断 系统说减少动态 就真的不动",
   },
 ];
 
@@ -62,30 +70,12 @@ export const aboutParagraphs = [
   "页面里的版本号 体积 日期 都从项目文件里读出来 没有截图的项目只做字体与色块 不拿概念图冒充界面",
 ];
 
-/** 品牌名候选：先说清楚，再定下来 */
-export const brandCandidates = [
-  {
-    name: "行间",
-    latin: "INTERLINE",
-    idea: "字与字之间那道空白 阅读真正发生的地方",
-    mark: "两道细线夹一个方点",
-  },
-  {
-    name: "页边",
-    latin: "MARGIN",
-    idea: "版面留出的余地 也是生活的余地",
-    mark: "一条竖线 一枚落在页边的小方块",
-  },
-  {
-    name: "石印",
-    latin: "LITHO",
-    idea: "石版印刷 精确复制 手工与工业之间",
-    mark: "一块石板 一条压印线",
-  },
-  {
-    name: "白昼",
-    latin: "DAYLIGHT",
-    idea: "所有东西都看得清楚的那个时段",
-    mark: "一道地平线 一枚正圆",
-  },
+/** 宣言区：逐词点亮的那一段 */
+export const manifesto = [
+  "软件可以安静",
+  "不必每个界面都在喊",
+  "我做的是系统不给的小功能",
+  "和一些需要耐心的界面",
+  "它们不追热点",
+  "但都能装 能用 能留着",
 ];

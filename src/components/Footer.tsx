@@ -106,6 +106,10 @@ export function Footer() {
           </div>
         </div>
 
+        <div className="footer-word" aria-hidden="true">
+          {site.name}
+        </div>
+
         <div className="footer-bottom">
           <span>
             © {year} {site.name} {site.latin}

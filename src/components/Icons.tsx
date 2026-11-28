@@ -90,10 +90,10 @@ export const IconPlay = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-/** 品牌标记：两道细线之间落下一枚方点 —— 字在行间 */
+/** 品牌标记：两个错开一格的方块 */
 export const IconMark = (p: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden {...p}>
-    <path d="M2.5 7.5h19M2.5 16.5h19" stroke="currentColor" strokeWidth="1.3" />
-    <rect x="5" y="10.6" width="3.4" height="3.4" fill="currentColor" />
+    <rect x="3" y="3" width="12" height="12" stroke="currentColor" strokeWidth="1.6" />
+    <rect x="9" y="9" width="12" height="12" fill="currentColor" />
   </svg>
 );

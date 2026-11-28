@@ -25,6 +25,36 @@ const sections = [
 
 const isLatinName = (name: string) => /^[\x00-\x7F]/.test(name);
 
+/** 交互类产品没有可公开截图时，用它们真实的形状语言做一段形变示意 */
+function CapsuleDemo({ label }: { label: string }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const t = setInterval(() => setOpen((v) => !v), 2800);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="cap-demo">
+      <motion.div
+        className="cap"
+        animate={{
+          width: open ? 300 : 132,
+          height: open ? 176 : 40,
+          borderRadius: open ? 24 : 20,
+        }}
+        transition={{ type: "spring", stiffness: 240, damping: 26 }}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+      >
+        <span className="cap-dot" />
+        <motion.span className="cap-txt" animate={{ opacity: open ? 1 : 0 }}>
+          {label}
+        </motion.span>
+      </motion.div>
+      <p className="cap-note">胶囊到卡片的形变示意 取自 ARC 与 Lumen 的真实交互 不是截图</p>
+    </div>
+  );
+}
+
 function ScrollLine() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, mass: 0.3 });
@@ -198,6 +228,16 @@ export function Project() {
                 <span>点击查看原图</span>
               </div>
             </>
+          ) : project.category === "interaction" ? (
+            <>
+              <Mask>
+                <CapsuleDemo label={project.tagline} />
+              </Mask>
+              <div className="note">
+                <span>没有可公开的截图 这里演示的是它在系统层上的形状语言</span>
+                <span>不是截图</span>
+              </div>
+            </>
           ) : (
             <>
               <Mask>
@@ -214,11 +254,15 @@ export function Project() {
                     )}
                   </div>
                   <div className="p-poster-text">
-                    <span className="micro">{project.latin}</span>
                     <p className="h3">{project.tagline}</p>
-                    <span className="small">
-                      {project.version ? `v${project.version}` : ""} · {project.platform}
-                    </span>
+                    <div className="poster-facts">
+                      {project.facts.slice(0, 3).map((f) => (
+                        <div key={f.label}>
+                          <span>{f.label}</span>
+                          <b>{f.value}</b>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </Mask>
@@ -236,7 +280,6 @@ export function Project() {
           <div className="sticky">
             {sections.map((s, i) => (
               <a key={s.id} href={`#${s.id}`} data-active={active === s.id}>
-                <span className="idx">{String(i + 1).padStart(2, "0")}</span>
                 {s.label}
               </a>
             ))}

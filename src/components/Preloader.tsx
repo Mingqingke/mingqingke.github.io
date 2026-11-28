@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-/** 开场：黑场计数，然后整块抬起。只在一次会话里放一次，可点击跳过 */
+const EASE = [0.16, 1, 0.3, 1] as const;
+const WORD = "OFFSET".split("");
+
+/**
+ * 开场：一道光掠过标记，标记的两个方块对齐成形状，字从下面升上来，然后整块抬起。
+ * 一次会话只放一次，点击或按键可跳过，减少动态时直接跳过。
+ */
 export function Preloader({ onDone }: { onDone: () => void }) {
-  const [n, setN] = useState(0);
   const reduce = useReducedMotion();
   const done = useRef(false);
 
@@ -12,30 +17,23 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       onDone();
       return;
     }
-    const total = 1150;
-    const start = performance.now();
-    let raf = 0;
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / total);
-      setN(Math.round(p * 100));
-      if (p < 1) raf = requestAnimationFrame(tick);
-      else if (!done.current) {
+    const total = 1750;
+    const t = setTimeout(() => {
+      if (!done.current) {
         done.current = true;
-        setTimeout(onDone, 180);
+        onDone();
       }
-    };
-    raf = requestAnimationFrame(tick);
+    }, total);
     const skip = () => {
       if (!done.current) {
         done.current = true;
-        cancelAnimationFrame(raf);
         onDone();
       }
     };
     window.addEventListener("pointerdown", skip, { once: true });
     window.addEventListener("keydown", skip, { once: true });
     return () => {
-      cancelAnimationFrame(raf);
+      clearTimeout(t);
       window.removeEventListener("pointerdown", skip);
       window.removeEventListener("keydown", skip);
     };
@@ -43,27 +41,73 @@ export function Preloader({ onDone }: { onDone: () => void }) {
 
   return (
     <motion.div
-      className="preload"
-      initial={{ y: 0 }}
-      exit={{ y: "-101%" }}
+      className="pre2"
+      initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
       transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
       aria-hidden="true"
     >
-      <div className="preload-top">
-        <span>Independent product studio</span>
-        <span>Android × Web — est 2026</span>
+      <motion.span
+        className="pre2-orb"
+        initial={{ opacity: 0, scale: 0.7 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.6, ease: EASE }}
+      />
+
+      <div className="pre2-center">
+        <div className="pre2-mark">
+          <motion.i
+            className="pre2-sq pre2-sq--out"
+            initial={{ x: -18, y: -18, opacity: 0 }}
+            animate={{ x: 0, y: 0, opacity: 1 }}
+            transition={{ duration: 0.85, ease: EASE, delay: 0.12 }}
+          />
+          <motion.i
+            className="pre2-sq pre2-sq--fill"
+            initial={{ x: 18, y: 18, opacity: 0 }}
+            animate={{ x: 0, y: 0, opacity: 1 }}
+            transition={{ duration: 0.85, ease: EASE, delay: 0.22 }}
+          />
+          <motion.span
+            className="pre2-sweep"
+            initial={{ x: "-140%" }}
+            animate={{ x: "150%" }}
+            transition={{ duration: 0.95, ease: [0.4, 0, 0.2, 1], delay: 0.62 }}
+          />
+        </div>
+
+        <div className="pre2-word">
+          {WORD.map((ch, i) => (
+            <span className="pre2-ch" key={i}>
+              <motion.span
+                initial={{ y: "112%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.7, ease: EASE, delay: 0.5 + i * 0.04 }}
+              >
+                {ch}
+              </motion.span>
+            </span>
+          ))}
+        </div>
+
+        <motion.div
+          className="pre2-rule"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.45 }}
+        />
+
+        <motion.span
+          className="pre2-sub"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.15 }}
+        >
+          独立产品工作室
+        </motion.span>
       </div>
 
-      <div>
-        <div className="preload-mid">
-          <span className="preload-word">OFFSET</span>
-          <span className="preload-count">{String(n).padStart(3, "0")}</span>
-        </div>
-        <div
-          className="preload-rule"
-          style={{ transform: `scaleX(${n / 100})`, transition: "transform .18s linear" }}
-        />
-      </div>
+      <span className="pre2-hint">点击跳过</span>
     </motion.div>
   );
 }

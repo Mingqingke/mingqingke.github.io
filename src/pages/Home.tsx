@@ -32,8 +32,8 @@ const scenes = [
   {
     slug: "qiansixi",
     tab: "牵丝戏",
-    kind: "wide" as const,
-    images: ["/media/shots/qiansixi-10s.webp"],
+    kind: "pair" as const,
+    images: ["/media/shots/qiansixi-10s.webp", "/media/shots/qiansixi-210s.webp"],
   },
 ];
 
@@ -80,66 +80,132 @@ export function Home() {
               <i />
             </div>
 
-            <div className="tabs" role="tablist" aria-label="切换作品">
-              {scenes.map((s, idx) => (
-                <button
-                  key={s.slug}
-                  className="tab"
-                  data-on={idx === i}
-                  role="tab"
-                  aria-selected={idx === i}
-                  onMouseEnter={() => setI(idx)}
-                  onClick={() => setI(idx)}
-                >
-                  {idx === i && (
-                    <motion.span
-                      layoutId="tab-pill"
-                      className="tab-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    />
-                  )}
-                  {s.tab}
-                </button>
-              ))}
-            </div>
             <motion.div
               className="win"
               style={{ scale: reduce ? 1 : winScale, y: reduce ? 0 : winY }}
-              data-cursor="进入"
             >
               <div className="win-bar">
+                <span className="win-dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
                 <span className="win-name">{active.name}</span>
                 <span className="win-meta">
                   {active.version ? `v${active.version}` : ""} {active.platform}
                 </span>
               </div>
-              <div className="win-screen">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={active.slug}
-                    initial={{ opacity: 0, filter: "blur(14px)", scale: 1.015 }}
-                    animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-                    exit={{ opacity: 0, filter: "blur(14px)", scale: 0.99 }}
-                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+
+              <div className="win-body">
+                <aside className="win-rail" aria-label="切换作品">
+                  {scenes.map((sc, idx) => {
+                    const p = P(sc.slug);
+                    return (
+                      <button
+                        key={sc.slug}
+                        className="rail-item"
+                        data-on={idx === i}
+                        onClick={() => setI(idx)}
+                        onMouseEnter={() => setI(idx)}
+                      >
+                        {p.icon ? (
+                          <img
+                            src={p.icon.endsWith(".png") ? `/media/icons/${p.icon}` : `/media/icons/${p.icon}.svg`}
+                            alt=""
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <span className="rail-dot" />
+                        )}
+                        <span>{sc.tab}</span>
+                      </button>
+                    );
+                  })}
+                </aside>
+
+                <div className="win-screen">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={active.slug}
+                      initial={{ opacity: 0, filter: "blur(12px)", scale: 1.012 }}
+                      animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+                      exit={{ opacity: 0, filter: "blur(12px)", scale: 0.994 }}
+                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      {scenes[i].kind === "wide" ? (
+                        <div className="scene scene--wide">
+                          <img src={scenes[i].images[0]} alt={`${active.name} 界面`} />
+                        </div>
+                      ) : scenes[i].kind === "pair" ? (
+                        <div className="scene scene--pair">
+                          {scenes[i].images.map((src) => (
+                            <img key={src} src={src} alt={`${active.name} 画面`} />
+                          ))}
+                        </div>
+                      ) : (
+                        <div className={`scene scene--phones scene--phones-${scenes[i].images.length}`}>
+                          {scenes[i].images.map((src) => (
+                            <div className="scene-phone" key={src}>
+                              <img src={src} alt={`${active.name} 界面`} />
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <aside className="win-side">
+                  <div className="side-row">
+                    <span>版本</span>
+                    <b>{active.version ?? "—"}</b>
+                  </div>
+                  <div className="side-row">
+                    <span>分类</span>
+                    <b>{categories.find((x) => x.id === active.category)?.name}</b>
+                  </div>
+                  <div className="side-row">
+                    <span>状态</span>
+                    <b style={{ color: active.status === "released" ? "var(--blue)" : undefined }}>
+                      {statusLabel[active.status]}
+                    </b>
+                  </div>
+                  <div className="side-row">
+                    <span>平台</span>
+                    <b>{active.platform}</b>
+                  </div>
+                  <a
+                    className="side-open"
+                    href={`/products/${active.slug}`}
+                    onClick={open(active.slug)}
                   >
-                    {scenes[i].kind === "wide" ? (
-                      <div className="scene scene--wide">
-                        <img src={scenes[i].images[0]} alt={`${active.name} 界面`} />
-                      </div>
-                    ) : (
-                      <div className="scene scene--phones">
-                        {scenes[i].images.map((src) => (
-                          <div className="scene-phone" key={src}>
-                            <img src={src} alt={`${active.name} 界面`} />
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
+                    打开作品
+                  </a>
+                </aside>
               </div>
             </motion.div>
 
+            <div className="tabs tabs--mobile" role="tablist" aria-label="切换作品">
+              {scenes.map((sc, idx) => (
+                <button
+                  key={sc.slug}
+                  className="tab"
+                  data-on={idx === i}
+                  role="tab"
+                  aria-selected={idx === i}
+                  onClick={() => setI(idx)}
+                >
+                  {idx === i && (
+                    <motion.span
+                      layoutId="tab-pill-m"
+                      className="tab-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  {sc.tab}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
